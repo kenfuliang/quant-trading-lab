@@ -1,6 +1,6 @@
 ---
 status: active
-updated: 2026-10-31
+updated: 2026-12-05
 owner: project-maintainers
 ---
 
@@ -27,6 +27,9 @@ runtime timestamps use UTC.
 | What does pinned NautilusTrader already provide? | [Capability matrix](capabilities.md) |
 | What contracts govern advisory collaboration? | [Advisory team and public-source review](advisory-team.md) |
 | Which teams and skills exist, and how do I select/invoke them? | [Teams and skills catalog](skills.md) |
+| What does each team do, hand off, lack and reuse? | Team files: [data-engineering](teams/data-engineering.md), [platform-infrastructure](teams/platform-infrastructure.md), [security](teams/security.md), [quant-research](teams/quant-research.md), [portfolio-management](teams/portfolio-management.md), [trading-execution](teams/trading-execution.md), [risk](teams/risk.md), [compliance-legal](teams/compliance-legal.md), [operations](teams/operations.md), [finance-tax](teams/finance-tax.md), [capital-investors](teams/capital-investors.md), [talent](teams/talent.md), [leadership](teams/leadership.md), [program-management](teams/program-management.md) |
+| Where does current development differ from normal practice? | [Consolidated team gaps](teams/gaps.md) |
+| We are unsure what to do. How do we get a plan? | [Consultation SOP](operations/consultation.md); [plan template](templates/consult-plan.md) |
 | What are we building and who owns state? | [Architecture](architecture.md) |
 | What folder/content/report foundations have been adopted? | [Foundation adoption task and remaining checklist](tasks/2026-10-27-project-foundation-adoption.md); folder ownership remains in architecture |
 | What do we own versus NautilusTrader/MLflow, and when do we modify them? | [Dependency boundaries](architecture.md#project-and-dependency-boundaries) |

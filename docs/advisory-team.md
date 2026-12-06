@@ -1,6 +1,6 @@
 ---
 status: active
-updated: 2026-10-30
+updated: 2026-12-05
 owner: project-maintainers
 ---
 
@@ -64,6 +64,10 @@ when an adviser can discuss their subject.
 
 ## ask-director
 
+Decides: recommended priority and next action.
+
+Does not own: specialist findings, investment authority, which stays with the user.
+
 Purpose: decide what deserves attention next, given scope, evidence and constraints.
 Own questions about priorities, dependencies, opportunity cost and go/no-go advice.
 Read goals, roadmap, current status and relevant specialist findings. Separate the
@@ -77,6 +81,10 @@ Director means synthesis, not trading authorization or an invented risk override
 Example: `/ask-director What should we do next after the capability review?`
 
 ## ask-pm
+
+Decides: status, blockers and missing evidence.
+
+Does not own: priorities (ask-director), capital allocation (ask-portfolio), scientific acceptance.
 
 Purpose: coordinate research scope, ownership, dependencies and evidence closure.
 Read the catalog, requested cycle and its saved attempts. Identify missing receipts,
@@ -94,18 +102,22 @@ Example: `/ask-pm What evidence is missing before we close this cycle?`
 
 ## ask-infra
 
+Decides: readiness advice on runtime, persistence, reproducibility and monitoring, and the interfaces data flows through.
+
+Does not own: data sources, universe and qualification (ask-data), security conditions (ask-security), daily reconciliation (ask-ops).
+
 Purpose: make the minimum infrastructure for a named research or trading activity
 reproducible, financially interpretable and recoverable. Own platform readiness
 assessment and interfaces across these business capabilities:
 
 | Coverage | Infrastructure responsibility / specialist boundary |
 | --- | --- |
-| Source and universe | Free/provider constraints, source-use evidence, acquisition budgets, security, membership/identifier histories and coverage; ask-quant judges whether selection supports the study |
-| Data qualification | Raw preservation, schemas, sessions/timezones, availability, corporate actions, revisions and native catalog lineage; qualification is distinct from download completion |
+| Source and universe | Owned by [ask-data](#ask-data); ask-infra supplies the interfaces and storage |
+| Data qualification | Owned by [ask-data](#ask-data); ask-infra keeps native catalog interfaces |
 | Accounting and comparability | Data-to-ledger interfaces for cash, dividends, splits, costs, financing and matched benchmarks; ask-quant/ask-risk review financial assumptions, ask-algo owns strategy/order semantics |
 | Reproducible research | Pinned dependencies, immutable inputs, run identities, MLflow/report provenance and CI; ask-ml-infra owns ML-specific feature/model/fold lineage |
 | Runtime and integration | Native reuse, mode isolation, broker seams, scheduling/backpressure and idempotency; actual broker work follows its scoped SOP |
-| Operations and stewardship | Freshness/health, logs, storage growth, credentials, backup/restore, failure capture, incident response and deployment/rollback evidence |
+| Operations and stewardship | Freshness/health, logs, storage growth, backup/restore, failure capture and deployment/rollback evidence; credential conditions belong to [ask-security](#ask-security), daily reconciliation and breaks to [ask-ops](#ask-ops) |
 
 Output: activity-specific readiness and dependency map, demonstrated native
 capability versus gap, owner, failure/recovery behavior and the smallest bounded
@@ -124,6 +136,10 @@ Examples: `/ask-infra What blocks a reliable 500-stock comparison?` and
 
 ## ask-quant
 
+Decides: whether a research claim is credible and what would reject it.
+
+Does not own: allocation (ask-portfolio), data qualification (ask-data), order mechanics (ask-algo).
+
 Purpose: determine whether a research claim has a plausible mechanism and credible
 evidence. Own hypotheses, probability/statistics, point-in-time data, signal design,
 experimental controls, costs, multiple testing, uncertainty and attribution.
@@ -137,6 +153,10 @@ Algorithm implementation and broker execution mechanics belong primarily to ask-
 Example: `/ask-quant What evidence would distinguish this signal from overfitting?`
 
 ## ask-algo
+
+Decides: state, timing, order and failure-handling design.
+
+Does not own: daily go or no-go (ask-trader), numerical limits (ask-risk).
 
 Purpose: translate a specified hypothesis into unambiguous state, timing, position
 and order behavior. Own signal-to-order sequencing, sizing mechanics, market
@@ -152,6 +172,10 @@ Example: `/ask-algo How should this strategy handle partial fills and a timeout?
 
 ## ask-risk
 
+Decides: proposed limits, stress cases and objections that a plan must show.
+
+Does not own: legal duties (ask-compliance), final authority, which stays with the user.
+
 Purpose: challenge downside assumptions and identify conditions that should prevent
 progress. Own portfolio exposure, concentration, leverage, liquidity, tail scenarios,
 margin pressure, financing, Greeks, assignment and operational risk interactions.
@@ -166,6 +190,10 @@ No automatic liquidation instruction follows from the user's reassessment tolera
 Example: `/ask-risk What could breach our drawdown tolerance before we can react?`
 
 ## ask-ml
+
+Decides: target, baseline and evaluation design for predictive models.
+
+Does not own: ML run infrastructure (ask-ml-infra), allocation (ask-portfolio).
 
 Purpose: own ML modeling questions, from the decision/target definition through
 baseline selection, fitting design, calibration, uncertainty and model diagnosis.
@@ -191,6 +219,10 @@ Example: `/ask-ml Design a bounded comparison of sigma20 alone versus sigma20 pl
 
 ## ask-ml-infra
 
+Decides: the required ML run, artifact and monitoring contract.
+
+Does not own: model choice (ask-ml), source data qualification (ask-data).
+
 Purpose: own the reproducibility and operating contracts of ML work: immutable
 input/label snapshots, feature lineage, fold manifests, fitted transforms,
 training-job status, model artifacts, experiment tracking and resource limits.
@@ -212,6 +244,114 @@ integrations are shipped. ask-infra retains the native platform/catalog/executio
 state architecture; this role owns the ML run/artifact requirements supplied to it.
 
 Example: `/ask-ml-infra Specify a reproducible local training receipt using our existing feature matrix and MLflow, without adding services.`
+
+## ask-data
+
+Purpose: decide whether data is lawfully obtained, complete, correctly timed and fit for a named use.
+
+Decides: dataset eligibility advice, source choice within the free-data budget, corporate-action, calendar and identity handling.
+
+Does not own: platform runtime (ask-infra), whether a signal is valid (ask-quant), spending (ask-finance).
+
+Output: eligible, conditional or blocked verdict with limits, evidence and the next acquisition or audit task.
+
+Example: `/ask-data Is the sector ETF set fit to decide a pilot order?`
+
+## ask-security
+
+Purpose: protect credentials, accounts, dependencies and recovery from compromise.
+
+Decides: recommended access, secret and dependency conditions.
+
+Does not own: platform design (ask-infra), regulatory duties (ask-compliance).
+
+Output: threat or exposure assessment with a proportionate control; specific weaknesses go to `.private/security/`.
+
+Example: `/ask-security What must be true before I store a broker API key?`
+
+## ask-portfolio
+
+Purpose: split capital across candidates and set the sizing budget within the mandate.
+
+Decides: proposed weights, cash level, sizing budget and keep-change-stop advice.
+
+Does not own: signal validity (ask-quant), limit challenge (ask-risk), order behavior (ask-algo), project tracking (ask-pm).
+
+Output: allocation proposal with exposures, assumptions, objections and the user decision needed.
+
+Example: `/ask-portfolio How should the pilot split capital across two candidates?`
+
+## ask-trader
+
+Purpose: make the daily trading judgment: readiness to act, pre-trade and post-trade review.
+
+Decides: go or no-go advice for a session and what to investigate afterwards.
+
+Does not own: allocation (ask-portfolio), order state design (ask-algo), reconciliation records (ask-ops). It never places orders.
+
+Output: checklist result with unknowns, advice and the next check.
+
+Example: `/ask-trader What must be true before tomorrow's paper session?`
+
+## ask-compliance
+
+Purpose: identify rules, agreement terms, records and referrals that apply to a proposed activity.
+
+Decides: which obligations look applicable and what must be referred to a licensed professional.
+
+Does not own: legal or tax advice, tax records (ask-finance), security controls (ask-security).
+
+Output: obligations with authority links, assumptions, objections and referral questions.
+
+Example: `/ask-compliance What must I check before funding the pilot account?`
+
+## ask-ops
+
+Purpose: keep the record of trading activity correct: reconciliation, settlement, corporate actions and daily runs.
+
+Decides: whether records reconcile and which breaks block activity.
+
+Does not own: order design (ask-algo), session judgment (ask-trader), books and tax (ask-finance).
+
+Output: reconciliation or run status with breaks, owners and next check.
+
+Example: `/ask-ops The journal shows an unknown submission. What now?`
+
+## ask-finance
+
+Purpose: track costs, budget, books, tax records and after-expense value.
+
+Decides: budget advice and which records are needed.
+
+Does not own: tax or legal advice, obligations (ask-compliance), allocation (ask-portfolio).
+
+Output: cost or record assessment with assumptions and questions for a professional.
+
+Example: `/ask-finance What does it cost per month to run the pilot?`
+
+## ask-capital
+
+Purpose: state what would change before outside money is considered. Dormant until the user decides.
+
+Decides: readiness questions only.
+
+Does not own: solicitation, legal conclusions (ask-compliance), books (ask-finance).
+
+Output: activation requirements and referral questions.
+
+Example: `/ask-capital What changes if a friend wants to invest?`
+
+## ask-talent
+
+Purpose: state what would change before bringing in people. Dormant until the user decides.
+
+Decides: role and onboarding proposals.
+
+Does not own: employment law conclusions (ask-compliance), access conditions (ask-security).
+
+Output: role definition, engagement questions and access plan.
+
+Example: `/ask-talent Which gap would a first contractor close?`
 
 ## ML team handoff in RSI
 

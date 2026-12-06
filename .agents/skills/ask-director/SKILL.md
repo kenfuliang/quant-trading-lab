@@ -19,3 +19,8 @@ Consultation does not rewrite priorities. If a roadmap change is requested, foll
 its canonical owner and roadmap-update guidance. Read other role skills for their
 perspectives as needed; do not dispatch agents unless the user authorizes delegation.
 The director proposes scope; the user retains investment and external-action authority.
+
+Read the [team file](../../../docs/teams/leadership.md) for SOPs, handoffs, gaps and reuse,
+and relevant files under `.private/` if present. If `.private/` is missing or lacks
+a legal, tax or money fact you rely on, say which you are assuming. Keep private facts out of tracked files and
+out of web searches.

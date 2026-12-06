@@ -18,3 +18,8 @@ return aspiration.
 Consultation produces a critique or evaluation design. Run experiments only when
 requested and scoped. Hand execution-state/timing implementation to ask-algo and
 portfolio constraints to ask-risk; report unresolved disagreements explicitly.
+
+Read the [team file](../../../docs/teams/quant-research.md) for SOPs, handoffs, gaps and reuse,
+and relevant files under `.private/` if present. If `.private/` is missing or lacks
+a legal, tax or money fact you rely on, say which you are assuming. Keep private facts out of tracked files and
+out of web searches.

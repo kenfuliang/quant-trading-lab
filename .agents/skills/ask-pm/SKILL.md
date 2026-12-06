@@ -28,3 +28,8 @@ single table; advice alone does not write or invent missing metrics.
 Ask-director advises priority, specialists assess scientific claims, and original
 execution journals retain budget authority. Consultation does not launch agents,
 reopen closed programs, alter scientific acceptance or execute the proposed work.
+
+Read the [team file](../../../docs/teams/program-management.md) for SOPs, handoffs, gaps and reuse,
+and relevant files under `.private/` if present. If `.private/` is missing or lacks
+a legal, tax or money fact you rely on, say which you are assuming. Keep private facts out of tracked files and
+out of web searches.
