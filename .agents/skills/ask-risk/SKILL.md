@@ -22,3 +22,8 @@ units; unavailable data yields a conditional conclusion, not an invented estimat
 
 Advisory availability does not mean a numerical risk engine or paper/live workflow
 has been implemented. Use existing SOPs only within the requested action scope.
+
+Read the [team file](../../../docs/teams/risk.md) for SOPs, handoffs, gaps and reuse,
+and relevant files under `.private/` if present. If `.private/` is missing or lacks
+a legal, tax or money fact you rely on, say which you are assuming. Keep private facts out of tracked files and
+out of web searches.

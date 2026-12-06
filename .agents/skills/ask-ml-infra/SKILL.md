@@ -29,3 +29,8 @@ changes follow trade-infra-change; actual runs follow their bounded research
 workflow. Do not install a framework, add a feature store/service/scheduler,
 provision cloud resources, call paid APIs or deploy merely to answer an advisory
 question. Respect existing authorization when implementation is explicitly requested.
+
+Read the [team file](../../../docs/teams/platform-infrastructure.md) for SOPs, handoffs, gaps and reuse,
+and relevant files under `.private/` if present. If `.private/` is missing or lacks
+a legal, tax or money fact you rely on, say which you are assuming. Keep private facts out of tracked files and
+out of web searches.

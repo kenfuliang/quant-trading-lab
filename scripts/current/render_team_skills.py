@@ -21,6 +21,11 @@ def entries(section):
     )
 
 
+def card_positions(count: int, columns: int = 4) -> list[tuple[float, float]]:
+    """Lower-left corners of advisory cards in row order, later rows lower."""
+    return [(4 + (i % columns) * 23.5, 58 - (i // columns) * 15) for i in range(count)]
+
+
 def main():
     content = CATALOG.read_text()
     sections = re.split(r"^## ", content, flags=re.M)
@@ -30,12 +35,18 @@ def main():
     research = entries(sections["Available research workflows"])
     directors = [role for role in roles if role[0] == "/ask-director"]
     specialists = [role for role in roles if role not in directors]
-    if len(directors) != 1 or len(specialists) > 8:
+    if len(directors) != 1:
         raise ValueError("Review the diagram layout for the changed team hierarchy.")
 
-    fig, ax = plt.subplots(figsize=(18, 14), dpi=160)
+    columns = 4
+    cards = card_positions(len(specialists), columns)
+    # Everything below the cards moves down with the last row.
+    base = min(y for _, y in cards)
+    drop = base - 43
+    bottom = min(0, drop)
+    fig, ax = plt.subplots(figsize=(18, 14 * (100 - bottom) / 100), dpi=160)
     fig.patch.set_facecolor("#f4f6f8")
-    ax.set(xlim=(0, 100), ylim=(0, 100))
+    ax.set(xlim=(0, 100), ylim=(bottom, 100))
     ax.axis("off")
     navy, muted = "#142d43", "#516476"
 
@@ -58,38 +69,35 @@ def main():
     text(50, 79.5, directors[0][0], size=13, weight="bold", ha="center")
     text(50, 77.1, "Priorities, evidence and coordination", size=10, ha="center")
 
-    columns = 4 if len(specialists) > 6 else 3
-    card_width = 21 if columns == 4 else 28
-    stride = 23.5 if columns == 4 else 32
-    for column in range(columns):
-        center = 4 + card_width / 2 + column * stride
-        ax.annotate("", xy=(center, 70.7), xytext=(50, 74.5), arrowprops=dict(arrowstyle="->", color="#94abbc", lw=1))
-    # A second branch runs through the left gutter to the lower advisory row.
-    last_center = 4 + card_width / 2 + (columns - 1) * stride
-    ax.plot([50, 2, 2, last_center], [74.5, 74.5, 56.7, 56.7], color="#94abbc", lw=1)
-    for column in range(len(specialists) - columns):
-        center = 4 + card_width / 2 + column * stride
-        ax.annotate("", xy=(center, 55.7), xytext=(center, 56.7), arrowprops=dict(arrowstyle="->", color="#94abbc", lw=1))
-    for i, (name, question) in enumerate(specialists):
-        column, row = i % columns, i // columns
-        x, y = 4 + column * stride, 58 - row * 15
+    card_width = 21
+    # A trunk in the left gutter feeds a branch above every row.
+    for row_y in sorted({y for _, y in cards}, reverse=True):
+        row = [x for x, y in cards if y == row_y]
+        branch = row_y + 13.2
+        ax.plot([2, row[-1] + card_width / 2], [branch, branch], color="#94abbc", lw=1)
+        for x in row:
+            center = x + card_width / 2
+            ax.annotate("", xy=(center, row_y + 12.4), xytext=(center, branch), arrowprops=dict(arrowstyle="->", color="#94abbc", lw=1))
+    ax.plot([50, 50], [74.5, 71.2], color="#94abbc", lw=1)
+    ax.plot([2, 2], [base + 13.2, 71.2], color="#94abbc", lw=1)
+    for (name, question), (x, y) in zip(specialists, cards):
         box(x, y, card_width, 12)
         text(x + 1.6, y + 10.7, name, size=13, weight="bold")
-        text(x + 1.6, y + 7.3, textwrap.fill(question.strip(), width=28 if columns == 4 else 37), size=10, linespacing=1.35, color=muted)
-    text(4, 40.8, "Roles collaborate and cross-review; workflows below are shared, not exclusive assignments.", size=11, color=muted)
+        text(x + 1.6, y + 7.3, textwrap.fill(question.strip(), width=28), size=10, linespacing=1.35, color=muted)
+    text(4, 40.8 + drop, "Roles collaborate and cross-review; workflows below are shared, not exclusive assignments.", size=11, color=muted)
 
-    box(4, 8, 37, 28)
-    box(44, 8, 52, 28)
-    text(6, 34.2, "PROJECT WORKFLOWS", size=13, weight="bold")
-    text(46, 34.2, "BOUNDED RESEARCH WORKFLOWS", size=13, weight="bold")
+    box(4, 8 + drop, 37, 28)
+    box(44, 8 + drop, 52, 28)
+    text(6, 34.2 + drop, "PROJECT WORKFLOWS", size=13, weight="bold")
+    text(46, 34.2 + drop, "BOUNDED RESEARCH WORKFLOWS", size=13, weight="bold")
     platform_spacing = min(4.1, 18.5 / max(1, len(platform) - 1))
     for i, (name, _) in enumerate(platform):
-        text(6, 29.7 - i * platform_spacing, name, size=11.5, family="monospace")
+        text(6, 29.7 + drop - i * platform_spacing, name, size=11.5, family="monospace")
     research_spacing = min(2.05, 18.5 / max(1, len(research) - 1))
     for i, (name, _) in enumerate(research):
-        text(46, 29.7 - i * research_spacing, name, size=10.8, family="monospace")
-    text(4, 5.7, "Instruction availability is separate from tested runtime or broker readiness. Roles are invoked on demand.", size=11, weight="bold")
-    text(4, 3, "Source: docs/skills.md  ·  Role contracts: docs/advisory-team.md  ·  SOP owners: docs/README.md", size=10, color=muted)
+        text(46, 29.7 + drop - i * research_spacing, name, size=10.8, family="monospace")
+    text(4, 5.7 + drop, "Instruction availability is separate from tested runtime or broker readiness. Roles are invoked on demand.", size=11, weight="bold")
+    text(4, 3 + drop, "Source: docs/skills.md  ·  Role contracts: docs/advisory-team.md  ·  SOP owners: docs/README.md", size=10, color=muted)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUTPUT, facecolor=fig.get_facecolor(), bbox_inches="tight", pad_inches=.3)
     plt.close(fig)

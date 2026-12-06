@@ -1,6 +1,6 @@
 # Local trading platform
 
-Updated 2026-11-17 (America/Los_Angeles). This file owns current capability status
+Updated 2026-12-05 (America/Los_Angeles). This file owns current capability status
 and project entrypoints. The active priority is infrastructure, using Python and
 NautilusTrader locally without QuantConnect.
 
@@ -69,6 +69,7 @@ Define outcome → implement one slice → verify offline → record evidence
 | Capability | State and evidence |
 | --- | --- |
 | Development workflow and SOPs | Established in `docs/`; project skills in `.agents/skills/` |
+| Company teams and consultation | Instructions for fourteen [teams](docs/skills.md), their [gaps](docs/teams/gaps.md) and [`/consult`](docs/operations/consultation.md) exist; new SOPs are untested and advice quality is unverified |
 | Research documentation foundation | [GRS-1.0](docs/research-standard.md), cycle/decision/paper templates and [folder/content conventions](docs/tasks/2026-10-27-project-foundation-adoption.md); documentation availability does not imply automatic enforcement |
 | ML modeling and ML infrastructure advisers | Advisory availability is listed in the [catalog](docs/skills.md#available-advisory-skills); RSI handoff defined; [contracts](docs/advisory-team.md#ml-team-handoff-in-rsi). Consultation available; no generic training/orchestration or inference service implemented |
 | Research management and stage workflows | Recovered `/ask-pm`, `trade-research-management` and `trade-stage-development` instructions with provenance; [catalog](docs/skills.md) owns discovery. Offline receipt validation and descriptive readiness summaries added; [repair evidence](docs/tasks/2026-10-30-skills-sop-repair.md). No scheduler, generic runner enforcement or order authorization |

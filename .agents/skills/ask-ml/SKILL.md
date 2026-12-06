@@ -28,3 +28,8 @@ as needed. Pass run reproducibility to ask-ml-infra, economic mechanism/selectio
 bias to ask-quant, trading-policy implementation to ask-algo and downside acceptance
 to ask-risk. Training, parameter searches and portfolio simulations require their
 requested scope and explicit limits; consultation does not launch them.
+
+Read the [team file](../../../docs/teams/quant-research.md) for SOPs, handoffs, gaps and reuse,
+and relevant files under `.private/` if present. If `.private/` is missing or lacks
+a legal, tax or money fact you rely on, say which you are assuming. Keep private facts out of tracked files and
+out of web searches.

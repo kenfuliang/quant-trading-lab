@@ -1,6 +1,6 @@
 ---
 status: active
-updated: 2026-11-20
+updated: 2026-12-05
 owner: project-maintainers
 ---
 
@@ -52,14 +52,24 @@ convenience export, not another roster owner. Update it when the catalog changes
 Level 1: Advisory perspectives — available for consultation
 ask-director                         priorities and synthesis
 ├── ask-pm                           research coordination and evidence closure
-├── ask-infra                        platform/data/operational design
+├── ask-infra                        platform and operational design
 ├── ask-quant                        hypotheses and research evidence
 ├── ask-ml                           predictive modeling and calibration
 ├── ask-ml-infra                     reproducible ML data, jobs and artifacts
 ├── ask-algo                         strategy logic and execution mechanics
+├── ask-data                         Is this data fit for the intended use?
+├── ask-security                     What could be exposed or taken over, and what prevents it?
+├── ask-portfolio                    How should capital be allocated and sized?
+├── ask-trader                       Are we ready to act today, and what happened after?
+├── ask-compliance                   Which rules and terms apply, and who must we ask?
+├── ask-ops                          Do the records match, and what is broken?
+├── ask-finance                      What does it cost, and what must we record?
+├── ask-capital                      What changes before outside money? (dormant)
+├── ask-talent                       What changes before bringing in people? (dormant)
 └── ask-risk                         cross-review of downside assumptions
 
 Level 2: Task workflows — trade-project selects the applicable procedure
+├── consult                          AVAILABLE instructions; untested
 ├── trade-capability-review          AVAILABLE
 ├── trade-infra-change               AVAILABLE
 ├── trade-data-acquisition           AVAILABLE instructions; fixed collectors only
@@ -116,6 +126,7 @@ new skills can be read by path if the current session has not refreshed discover
 | [trade-data-acquisition](../.agents/skills/trade-data-acquisition/SKILL.md) | Requested bounded historical-data download using existing supported collectors | Immutable source/normalized/catalog paths, resource receipt, coverage and limitations; no automatic financial eligibility | [Acquisition procedure](data-library.md#bounded-acquisition-procedure), fixed pilot/current-holdings collectors |
 | [trade-research-intake](../.agents/skills/trade-research-intake/SKILL.md) | Find/screen an online repo, paper or reported strategy result | Source/goal-fit/rights/data/claim record and justified next action; unknowns explicit | Research intake SOP, mandate and intake template |
 | [trade-local-ops](../.agents/skills/trade-local-ops/SKILL.md) | Environment check, failed-run diagnosis, requested paper observation | Actual command outcomes, redacted evidence, unresolved uncertainty and next action | Local/paper/incident SOPs, make checks and paper CLI |
+| [consult](../.agents/skills/consult/SKILL.md) | Unsure what to do; several teams may have a view | Team views, disagreements, user decisions and an approved private plan | [Consultation SOP](operations/consultation.md) and template |
 
 ## Imported general-purpose skills
 
@@ -190,6 +201,15 @@ limits are recorded in the [foundation checklist](tasks/2026-10-27-rsi-foundatio
 | [/ask-risk](../.agents/skills/ask-risk/SKILL.md) | What could cause unacceptable loss or invalidate the assumptions? | [Role contract](advisory-team.md#ask-risk) |
 | [/ask-ml](../.agents/skills/ask-ml/SKILL.md) | What should the model predict, and does it improve on a simple baseline? | [Role contract](advisory-team.md#ask-ml) |
 | [/ask-ml-infra](../.agents/skills/ask-ml-infra/SKILL.md) | Can data, transforms, training and model artifacts be reproduced and operated reliably? | [Role contract](advisory-team.md#ask-ml-infra) |
+| [/ask-data](../.agents/skills/ask-data/SKILL.md) | Is this data fit for the intended use? | [Role contract](advisory-team.md#ask-data) |
+| [/ask-security](../.agents/skills/ask-security/SKILL.md) | What could be exposed or taken over, and what prevents it? | [Role contract](advisory-team.md#ask-security) |
+| [/ask-portfolio](../.agents/skills/ask-portfolio/SKILL.md) | How should capital be allocated and sized? | [Role contract](advisory-team.md#ask-portfolio) |
+| [/ask-trader](../.agents/skills/ask-trader/SKILL.md) | Are we ready to act today, and what happened after? | [Role contract](advisory-team.md#ask-trader) |
+| [/ask-compliance](../.agents/skills/ask-compliance/SKILL.md) | Which rules and terms apply, and who must we ask? | [Role contract](advisory-team.md#ask-compliance) |
+| [/ask-ops](../.agents/skills/ask-ops/SKILL.md) | Do the records match, and what is broken? | [Role contract](advisory-team.md#ask-ops) |
+| [/ask-finance](../.agents/skills/ask-finance/SKILL.md) | What does it cost, and what must we record? | [Role contract](advisory-team.md#ask-finance) |
+| [/ask-capital](../.agents/skills/ask-capital/SKILL.md) | What changes before outside money? (dormant) | [Role contract](advisory-team.md#ask-capital) |
+| [/ask-talent](../.agents/skills/ask-talent/SKILL.md) | What changes before bringing in people? (dormant) | [Role contract](advisory-team.md#ask-talent) |
 
 ## Validation receipts and promotion
 
@@ -256,6 +276,7 @@ flowchart TD
 | Need / callable skill | Handoff inputs | Required return / readiness limit |
 | --- | --- | --- |
 | Native support → `trade-capability-review` | Requirement, pinned runtime/interface, existing evidence | Reuse/configure/extend/defer finding; installed versus verified evidence |
+| Data fitness, sources and universe → `ask-data` | Named use, dataset or source, timing and action needs | Eligible/conditional/blocked advice; owns the data acquisition and audit routes below |
 | Provider/collector discovery → `trade-research-intake` | Coverage, free/local constraint, intended use, external source | Source/rights/compatibility record; no implicit download |
 | Historical download → `trade-data-acquisition` | Supported collector, frozen universe/window/feed, credentials path only, aggregate budget/output ID | Raw/normalized/catalog manifest, resource use, coverage and failures; instructions available, fixed collector evidence only |
 | Dataset eligibility → `trade-data-audit` | Frozen paths/hashes, named study/window/timing/actions requirements | Eligible/conditional/blocked receipt; no implicit refresh or repair |
@@ -297,10 +318,7 @@ it. The milestone references are prerequisites, not independent roadmap prioriti
 | trade-paper-execution | Run an explicitly scoped paper order/reconciliation exercise; operational receipt | M5 native risk setup, account/feed permissions, bounded order plan and execution SOP |
 | trade-live-readiness | Review recovery, risk, operational and paper evidence; readiness assessment | Separately scoped live-operation request and explicit acceptance criteria; assessment alone never enables trading |
 
-Potential advisory specializations remain **planned, not installed**: ask-data
-(provider contracts/quality), ask-execution (broker/microstructure), ask-ops
-(incidents), ask-review (independent evidence challenge), ask-portfolio
-(allocation/correlation) and ask-options (volatility/Greeks). Keep these concerns
+Potential advisory specializations remain **planned, not installed**: ask-review (independent evidence challenge) and ask-options (volatility/Greeks). Keep these concerns
 inside current roles until repeated work justifies a distinct skill. A role alone
 does not establish independent review or operational capability.
 

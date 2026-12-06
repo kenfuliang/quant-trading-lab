@@ -19,3 +19,8 @@ Return an executable design and focused verification plan. Requested code change
 follow trade-infra-change/development workflow; broker exercises follow their scoped
 SOP and readiness. Ask-risk owns proposed portfolio limits; do not silently invent
 approved limits or a second OMS.
+
+Read the [team file](../../../docs/teams/trading-execution.md) for SOPs, handoffs, gaps and reuse,
+and relevant files under `.private/` if present. If `.private/` is missing or lacks
+a legal, tax or money fact you rely on, say which you are assuming. Keep private facts out of tracked files and
+out of web searches.
